@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#343b35">
+  <title>The Useless Department</title>
+  <link rel="icon" href="./assets/ui/department-emblem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/ui/ui-kit.css">
+  <link rel="stylesheet" href="./assets/ui/game.css?v=lobby-music">
+  <link rel="stylesheet" href="./assets/ui/motion.css">
+  <script type="module" src="./src/main.mjs?v=2.1"></script>
+</head>
+<body class="runtime">
+  <main class="game play-frame" id="game">
+    <header class="hud">
+      <div class="wordmark"><img src="./assets/ui/department-emblem.svg" alt="">The Useless Department</div>
+      <div class="shift-id"><span>INSPECTOR 047</span><span id="case-progress">RECEPTION</span></div>
+      <div class="hud-tools">
+        <div class="efficiency">
+          <span>Efficiency<br>Score</span><output id="efficiency" aria-label="Efficiency points">100</output>
+          <div id="score-feedback" aria-hidden="true"></div>
+        </div>
+        <button type="button" class="help-button" data-action="help" aria-haspopup="dialog" hidden>Help</button>
+        <details class="audio-settings" id="audio-settings" data-enabled="false" hidden>
+          <summary><span class="sound-icon" aria-hidden="true"></span>Audio</summary>
+          <div class="audio-panel">
+            <button type="button" id="sound-enabled" role="switch" aria-checked="false">
+              Game sound <span aria-hidden="true">Off</span>
+            </button>
+            <label for="sound-volume">Volume <span id="sound-percent" aria-hidden="true">60%</span></label>
+            <input id="sound-volume" type="range" min="0" max="100" step="5" value="60">
+            <p class="music-credit">Music: <a href="https://aux.incompetech.com/music/royalty-free/index.html?Search=Search&amp;isrc=USUAN1600054" target="_blank" rel="noopener noreferrer">Lobby Time</a> by Kevin MacLeod.
+              <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+          </div>
+        </details>
+      </div>
+    </header>
+    <div class="play-stage">
+      <div class="play-room" id="room" aria-hidden="true"></div>
+      <section class="dossier" aria-labelledby="screen-title" id="dossier">
+        <div class="paper" role="status">Loading shift files…</div>
+      </section>
+    </div>
+    <footer class="shift-controls" id="controls"></footer>
+    <dialog id="record-dialog" aria-labelledby="dialog-title"></dialog>
+    <noscript><p class="paper">Enable JavaScript to begin your shift.</p></noscript>
+  </main>
+</body>
+</html>

@@ -1,0 +1,398 @@
+[
+  {
+    "file": "assets/characters/inspector_standing.png",
+    "type": "standing",
+    "canvas": [
+      384,
+      512
+    ],
+    "sourceCrop": [
+      303,
+      26,
+      440,
+      429
+    ],
+    "anchor": "bottom-center",
+    "visibleBounds": [
+      114,
+      12,
+      270,
+      500
+    ],
+    "notes": "Cropped from approved character sheet."
+  },
+  {
+    "file": "assets/characters/inspector_standing_34.png",
+    "type": "standing",
+    "canvas": [
+      384,
+      512
+    ],
+    "sourceCrop": [
+      454,
+      30,
+      594,
+      429
+    ],
+    "anchor": "bottom-center",
+    "visibleBounds": [
+      113,
+      12,
+      270,
+      500
+    ],
+    "notes": "Cropped from approved character sheet."
+  },
+  {
+    "file": "assets/characters/inspector_side.png",
+    "type": "standing",
+    "canvas": [
+      384,
+      512
+    ],
+    "sourceCrop": [
+      612,
+      33,
+      706,
+      429
+    ],
+    "anchor": "bottom-center",
+    "visibleBounds": [
+      140,
+      12,
+      244,
+      500
+    ],
+    "notes": "Cropped from approved character sheet."
+  },
+  {
+    "file": "assets/characters/inspector_back.png",
+    "type": "standing",
+    "canvas": [
+      384,
+      512
+    ],
+    "sourceCrop": [
+      719,
+      30,
+      854,
+      429
+    ],
+    "anchor": "bottom-center",
+    "visibleBounds": [
+      115,
+      12,
+      269,
+      500
+    ],
+    "notes": "Cropped from approved character sheet."
+  },
+  {
+    "file": "assets/characters/inspector_idle.png",
+    "type": "seated",
+    "canvas": [
+      512,
+      384
+    ],
+    "sourceCrop": [
+      39,
+      496,
+      262,
+      663
+    ],
+    "anchor": "bottom-center",
+    "visibleBounds": [
+      87,
+      113,
+      424,
+      372
+    ],
+    "notes": "Cropped from approved character sheet; seated art includes chair and narrow desk edge."
+  },
+  {
+    "file": "assets/characters/inspector_reading.png",
+    "type": "seated",
+    "canvas": [
+      512,
+      384
+    ],
+    "sourceCrop": [
+      282,
+      496,
+      511,
+      663
+    ],
+    "anchor": "bottom-center",
+    "visibleBounds": [
+      79,
+      106,
+      432,
+      372
+    ],
+    "notes": "Cropped from approved character sheet; seated art includes chair and narrow desk edge."
+  },
+  {
+    "file": "assets/characters/inspector_stamping.png",
+    "type": "seated",
+    "canvas": [
+      512,
+      384
+    ],
+    "sourceCrop": [
+      533,
+      492,
+      779,
+      663
+    ],
+    "anchor": "bottom-center",
+    "visibleBounds": [
+      67,
+      100,
+      445,
+      372
+    ],
+    "notes": "Cropped from approved character sheet; seated art includes chair and narrow desk edge."
+  },
+  {
+    "file": "assets/characters/inspector_thinking.png",
+    "type": "seated",
+    "canvas": [
+      512,
+      384
+    ],
+    "sourceCrop": [
+      799,
+      495,
+      1047,
+      663
+    ],
+    "anchor": "bottom-center",
+    "visibleBounds": [
+      62,
+      105,
+      450,
+      372
+    ],
+    "notes": "Cropped from approved character sheet; seated art includes chair and narrow desk edge."
+  },
+  {
+    "file": "assets/characters/inspector_neutral.png",
+    "type": "portrait",
+    "canvas": [
+      384,
+      384
+    ],
+    "sourceCrop": [
+      921,
+      76,
+      1061,
+      212
+    ],
+    "anchor": "bottom-center",
+    "visibleBounds": [
+      88,
+      164,
+      296,
+      372
+    ],
+    "notes": "Cropped from approved character sheet."
+  },
+  {
+    "file": "assets/characters/inspector_focused.png",
+    "type": "portrait",
+    "canvas": [
+      384,
+      384
+    ],
+    "sourceCrop": [
+      1075,
+      75,
+      1232,
+      212
+    ],
+    "anchor": "bottom-center",
+    "visibleBounds": [
+      72,
+      158,
+      311,
+      372
+    ],
+    "notes": "Cropped from approved character sheet."
+  },
+  {
+    "file": "assets/characters/inspector_concerned.png",
+    "type": "portrait",
+    "canvas": [
+      384,
+      384
+    ],
+    "sourceCrop": [
+      1075,
+      250,
+      1237,
+      394
+    ],
+    "anchor": "bottom-center",
+    "visibleBounds": [
+      72,
+      153,
+      311,
+      372
+    ],
+    "notes": "Cropped from approved character sheet."
+  },
+  {
+    "file": "assets/characters/supervisor_standing.png",
+    "type": "supervisor",
+    "canvas": [
+      384,
+      384
+    ],
+    "sourceCrop": [
+      266,
+      729,
+      421,
+      946
+    ],
+    "anchor": "bottom-center",
+    "visibleBounds": [
+      75,
+      26,
+      309,
+      372
+    ],
+    "notes": "Cropped from approved character sheet; torso only."
+  },
+  {
+    "file": "assets/characters/supervisor_standing_34.png",
+    "type": "supervisor",
+    "canvas": [
+      384,
+      384
+    ],
+    "sourceCrop": [
+      420,
+      729,
+      542,
+      946
+    ],
+    "anchor": "bottom-center",
+    "visibleBounds": [
+      99,
+      29,
+      284,
+      372
+    ],
+    "notes": "Cropped from approved character sheet; torso only."
+  },
+  {
+    "file": "assets/characters/supervisor_authoritative.png",
+    "type": "portrait",
+    "canvas": [
+      384,
+      384
+    ],
+    "sourceCrop": [
+      802,
+      775,
+      952,
+      921
+    ],
+    "anchor": "bottom-center",
+    "visibleBounds": [
+      84,
+      148,
+      300,
+      372
+    ],
+    "notes": "Cropped from approved character sheet."
+  },
+  {
+    "file": "assets/characters/supervisor_approved.png",
+    "type": "portrait",
+    "canvas": [
+      384,
+      384
+    ],
+    "sourceCrop": [
+      953,
+      775,
+      1081,
+      921
+    ],
+    "anchor": "bottom-center",
+    "visibleBounds": [
+      94,
+      149,
+      290,
+      372
+    ],
+    "notes": "Cropped from approved character sheet."
+  },
+  {
+    "file": "assets/characters/supervisor_disapproved.png",
+    "type": "portrait",
+    "canvas": [
+      384,
+      384
+    ],
+    "sourceCrop": [
+      1081,
+      778,
+      1237,
+      921
+    ],
+    "anchor": "bottom-center",
+    "visibleBounds": [
+      78,
+      151,
+      306,
+      372
+    ],
+    "notes": "Cropped from approved character sheet."
+  },
+  {
+    "file": "assets/characters/employee_id.png",
+    "type": "prop",
+    "canvas": [
+      384,
+      384
+    ],
+    "sourceCrop": [
+      1098,
+      496,
+      1256,
+      667
+    ],
+    "anchor": "bottom-center",
+    "visibleBounds": [
+      73,
+      105,
+      311,
+      372
+    ],
+    "notes": "Cropped from approved character sheet."
+  },
+  {
+    "file": "assets/characters/department_stamp.png",
+    "type": "prop",
+    "canvas": [
+      384,
+      384
+    ],
+    "sourceCrop": [
+      1293,
+      495,
+      1423,
+      612
+    ],
+    "anchor": "bottom-center",
+    "visibleBounds": [
+      95,
+      189,
+      288,
+      372
+    ],
+    "notes": "Cropped from approved character sheet."
+  }
+]
