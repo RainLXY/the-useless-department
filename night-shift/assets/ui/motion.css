@@ -1,0 +1,200 @@
+.play-stage { position: relative; isolation: isolate; }
+
+.prologue-dossier [data-action="reveal-intro"] {
+  visibility: hidden;
+  margin-top: 8px;
+  align-self: flex-start;
+}
+.prologue-dossier[data-typing] [data-action="reveal-intro"] { visibility: visible; }
+.prologue-dossier[data-typing] .prologue-copy { cursor: pointer; }
+.prologue-dossier[data-typing] .prologue-copy p {
+  position: relative;
+  color: transparent;
+}
+.typed-line {
+  position: absolute;
+  inset: 0;
+  color: var(--ink);
+  pointer-events: none;
+  user-select: none;
+}
+.typed-line::after { content: attr(data-text); }
+
+.orientation-speaker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+}
+.supervisor-portrait {
+  width: 44px;
+  height: 38px;
+  object-fit: cover;
+  object-position: bottom;
+  border-bottom: 1px solid #8d866d;
+  background: #d2c8aa;
+}
+
+.play-frame .efficiency { position: relative; }
+#score-feedback {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 2px);
+  pointer-events: none;
+}
+.score-delta {
+  display: block;
+  min-width: 4ch;
+  padding: 2px 5px;
+  border: 1px solid #817355;
+  background: #e5d6ac;
+  color: #332e24;
+  text-align: center;
+  font: 600 13px/1.25 var(--archive-mono);
+}
+.play-frame .access-receipt {
+  width: fit-content;
+  padding: 4px 8px;
+  color: #493c2a;
+  border-left: 2px solid #8b7453;
+  background: #e2d5b6;
+  font: 600 12px/1.35 var(--archive-mono);
+}
+
+.departure-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 6;
+}
+.departure-layer > * { position: absolute; }
+.moving-belt {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 68%, 85% 60.7%, 87% 61.5%, 0 70%);
+  background: repeating-linear-gradient(108deg, transparent 0 9px, #1b221c77 10px 11px, #e6d5aa42 12px 13px);
+  opacity: .38;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .play-room > .room-art { animation: room-arrival 220ms ease-out both; }
+  [data-phase="prologue"] .play-room > .room-art {
+    animation: room-arrival 285ms ease-out both, archive-camera 6.5s ease-out both;
+  }
+  .prologue-dossier { animation: room-arrival 285ms ease-out both; }
+
+  .orientation-speaker { animation: paper-arrival 220ms ease-out both; }
+  .supervisor-dialogue:first-of-type { animation: paper-arrival 240ms 75ms ease-out both; }
+  .orientation-paper .badge { animation: badge-issue 380ms ease-out both; }
+  .handbook-inset {
+    transform-origin: left top;
+    animation: handbook-open 330ms 90ms ease-out both;
+  }
+  .handbook-inset + .supervisor-dialogue { animation: paper-arrival 230ms 185ms ease-out both; }
+
+  .room-cast > .room-character { animation: pose-arrival 120ms ease-out both; }
+  .room-cast > [data-pose="inspector_idle"] {
+    transform-origin: 50% 97%;
+    animation: pose-arrival 120ms ease-out both, seated-idle 5.2s ease-in-out infinite;
+  }
+  .inspection-stamp-shot [data-pose="inspector_stamping"] {
+    transform-origin: 50% 94%;
+    animation: stamp-gesture 210ms ease-out both;
+  }
+
+  [data-phase="initial"] .inspection-file { animation: paper-arrival 245ms ease-out both; }
+  [data-phase="routing"] .dossier .stamp { animation: stamp-impact 245ms 95ms ease-out both; }
+  [data-act="1"][data-phase="routing"] .dossier .stamp { --stamp-lift: 1.13; }
+  .score-delta { animation: score-slip 750ms ease-out both; }
+  [data-act="1"] .score-delta { animation-duration: 1.02s; }
+  .tutorial-active .case-guide { animation: paper-arrival 235ms ease-out both; }
+  .tutorial-active[data-phase="investigation"] [data-action="read"],
+  .tutorial-active[data-phase="review"] [data-action="confirm"] {
+    animation: tutorial-cue 410ms ease-out both;
+  }
+
+  .moving-belt {
+    animation: belt-feed 270ms linear infinite;
+  }
+  [data-phase="routing"] .museum-object[data-exhibit-slot="center"] img {
+    animation: exhibit-arrival 280ms 145ms ease-out both;
+  }
+  .performance-file { animation: paper-arrival 290ms ease-out both; }
+  .performance-commendation h1 { animation: room-arrival 270ms 120ms ease-out both; }
+  .report-grade { animation: paper-arrival 290ms ease-out both; }
+  .evaluation-file .inventory { animation: inventory-reveal 300ms 225ms ease-out both; }
+
+  #record-dialog[open] > .personal-file { animation: record-unfold 215ms ease-out both; }
+  @supports (transition-behavior: allow-discrete) {
+    #record-dialog:has(.personal-file) {
+      opacity: 0;
+      translate: 0 9px;
+      transition: opacity 145ms ease, translate 145ms ease, display 145ms allow-discrete, overlay 145ms allow-discrete;
+    }
+    #record-dialog[open]:has(.personal-file) { opacity: 1; translate: 0; }
+    #record-dialog:has(.personal-file)::backdrop {
+      transition: background-color 145ms ease, display 145ms allow-discrete, overlay 145ms allow-discrete;
+    }
+    #record-dialog:not([open]):has(.personal-file),
+    #record-dialog:not([open]):has(.personal-file)::backdrop { pointer-events: none; }
+    #record-dialog:not([open]):has(.personal-file)::backdrop { background-color: transparent; }
+    @starting-style {
+      #record-dialog[open]:has(.personal-file) { opacity: 0; translate: 0 9px; }
+      #record-dialog[open]:has(.personal-file)::backdrop { background-color: transparent; }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .departure-layer { display: none; }
+  .moving-belt { display: none; }
+}
+
+@keyframes room-arrival { from { opacity: .52; } }
+@keyframes archive-camera {
+  from {
+    transform: translate(calc(-50% + var(--plate-x, 0%) + 1%), calc(-50% + var(--plate-y, 0%) + .45%))
+      scale(calc(var(--plate-zoom, 1.1) * 1.03));
+  }
+  to {
+    transform: translate(calc(-50% + var(--plate-x, 0%)), calc(-50% + var(--plate-y, 0%)))
+      scale(var(--plate-zoom, 1.1));
+  }
+}
+@keyframes paper-arrival {
+  from { opacity: .38; transform: translateY(8px); }
+}
+@keyframes badge-issue {
+  from { opacity: .3; transform: translate(-9px, -8px) rotate(-7deg); }
+}
+@keyframes handbook-open {
+  from { opacity: .35; transform: scaleY(.92); }
+}
+@keyframes pose-arrival { from { opacity: .78; } }
+@keyframes seated-idle { 50% { scale: 1 1.008; } }
+@keyframes stamp-gesture {
+  45% { scale: 1 0.984; }
+}
+@keyframes stamp-impact {
+  from { opacity: .25; transform: rotate(-6deg) scale(var(--stamp-lift, 1.06)) translateY(-5px); }
+  56% { opacity: 1; transform: rotate(-2deg) scale(.98); }
+}
+@keyframes score-slip {
+  0% { opacity: .75; transform: translateY(-4px); }
+  20%, 78% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+@keyframes tutorial-cue {
+  38% { box-shadow: inset 0 0 0 2px #786546, inset 0 0 0 4px #f3d496; }
+}
+@keyframes belt-feed { to { background-position: 13px 0; } }
+@keyframes exhibit-arrival {
+  from { opacity: .45; transform: translateY(-7px); }
+}
+@keyframes record-unfold {
+  from { transform: scaleY(.97); }
+}
+@keyframes inventory-reveal {
+  from { opacity: 0; transform: translateY(5px); }
+}

@@ -1,0 +1,71 @@
+{
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "fit": "contain"
+  },
+  "objectBasePct": {
+    "001": 72.3, "002": 77.5, "003": 84.6, "004": 85,
+    "005": 77.9, "006": 85.4, "007": 81.8, "008": 77.7,
+    "009": 77.3, "010": 75.8, "011": 75.4, "012": 78.7,
+    "013": 77.7, "014": 90.2, "015": 82.4, "016": 81.3,
+    "017": 76.2
+  },
+  "scenes": {
+    "reception": {
+      "background": "assets/backgrounds/reception.webp",
+      "supervisor": { "leftPct": 68.5, "bottomPct": 38.8, "widthPct": 23 },
+      "counterCut": "39% 59.8%, 51% 58.4%, 80% 59.9%, 80% 81%, 39% 81%"
+    },
+    "inspection-office": {
+      "background": "assets/backgrounds/inspection-office.webp",
+      "foreground": "assets/layers/inspection-desk-front.png",
+      "inspector": {
+        "asset": "assets/characters/inspector_idle.png",
+        "leftPct": 50.1,
+        "bottomPct": 32,
+        "widthPct": 29,
+        "transform": "translateX(-50%)"
+      },
+      "notes": "Set the seated poses slightly into the tabletop so the registered desk-front layer hides the sprite's baked lower edge."
+    },
+    "recycling-center": {
+      "background": "assets/backgrounds/recycling-center.webp",
+      "foreground": "assets/layers/recycling-foreground.png",
+      "conveyorPathPct": [
+        [
+          4,
+          66.7
+        ],
+        [
+          35,
+          64.5
+        ],
+        [
+          67,
+          62
+        ],
+        [
+          79,
+          57
+        ]
+      ],
+      "notes": "Coordinates track the upper belt plane and enter the intake behind the registered foreground."
+    },
+    "secret-museum": {
+      "background": "assets/backgrounds/secret-museum-gallery.webp",
+      "foreground": "assets/layers/secret-museum-display-front.png",
+      "displays": [
+        { "slot": "center", "object": [838, 573, 362], "label": [838, 658], "glassCrop": [590, 208, 492, 382], "glassMount": [637, 244, 403] },
+        { "slot": "left", "object": [374, 535, 187], "label": [366, 575], "glassCrop": [185, 261, 236, 305], "glassMount": [277, 284, 191] },
+        { "slot": "right", "object": [1313, 535, 187], "label": [1324, 575], "glassCrop": [1249, 261, 235, 305], "glassMount": [1218, 284, 192] }
+      ],
+      "notes": "Pixel coordinates on the scene canvas. Slot order is newest to oldest. Each glass crop is scaled uniformly to fit the corresponding cabinet."
+    },
+    "evaluation-office": {
+      "background": "assets/backgrounds/evaluation-office.webp",
+      "supervisor": { "leftPct": 57.9, "bottomPct": 40.3, "widthPct": 22.5 },
+      "counterCut": "29% 57%, 42% 55.2%, 81% 56.8%, 81% 82%, 29% 82%"
+    }
+  }
+}
