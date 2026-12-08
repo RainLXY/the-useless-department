@@ -1,5 +1,5 @@
 import { createShift, sessionExport } from './shift.mjs?v=phase05';
-import { commendationThreshold, createView } from './view.mjs?v=phase05';
+import { commendationThreshold, createView } from './view.mjs?v=check-in';
 import { connectAudioControls, createAudio, soundForAction } from './audio.mjs?v=full-shift-music';
 
 async function readData(file) {

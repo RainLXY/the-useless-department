@@ -1,8 +1,17 @@
-# The Useless Department · v2.1
+# The Useless Department
+
+## v2.2 · Night Shift Edition
 
 **NYU IMA Low Res · Critical Experience · Project 02**
 
 The Useless Department is a single-player, English-language browser game about productivity, personal memory, and how institutions assign value. Work one shift across five hand-drawn rooms and decide what happens to 17 everyday objects.
+
+### Editions
+
+| Edition | Entry point |
+| --- | --- |
+| **v2.1 · Original Edition** | [Play the published game](https://rainlxy.github.io/the-useless-department/) |
+| **v2.2 · Night Shift Edition** | [Open the local preview](http://127.0.0.1:8022/) after starting the server below. The playable entry is [index.html](index.html) on the `v2.2-night-shift` branch. |
 
 ## Story
 
@@ -29,10 +38,10 @@ Two records were adapted from the creator’s Week 08 clay practice. The other f
 From the folder containing `index.html`, start a static HTTP server with Python 3.
 
 ```sh
-python3 -m http.server 8000 --bind 127.0.0.1
+python3 -m http.server 8022 --bind 127.0.0.1
 ```
 
-Open [the game on your local server](http://127.0.0.1:8000/). The game needs HTTP to load its JavaScript modules and JSON. It runs as a static site with vanilla HTML, CSS, and JavaScript, including from a project subdirectory. The development workspace has a separate `preview/` for art and interface reference.
+Open [the game on your local server](http://127.0.0.1:8022/). The game needs HTTP to load its JavaScript modules and JSON. It runs as a static site with vanilla HTML, CSS, and JavaScript, including from a project subdirectory.
 
 At the final evaluation you can review the optional research consent notice, then choose **I agree · Download JSON** to save an anonymous shift log on your device. The game keeps the session in memory and sends no playtest data to a server. Sharing the downloaded file is your choice.
 

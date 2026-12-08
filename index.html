@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#343b35">
-  <title>The Useless Department</title>
+  <meta name="theme-color" content="#111b22">
+  <title>The Useless Department · v2.2 · Night Shift Edition</title>
   <link rel="icon" href="./assets/ui/department-emblem.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/ui/ui-kit.css">
   <link rel="stylesheet" href="./assets/ui/game.css?v=lobby-music">
   <link rel="stylesheet" href="./assets/ui/motion.css">
-  <script type="module" src="./src/main.mjs?v=2.1"></script>
+  <link rel="stylesheet" href="./assets/ui/night-shift.css?v=check-in">
+  <script type="module" src="./src/main.mjs?v=check-in"></script>
 </head>
 <body class="runtime">
   <main class="game play-frame" id="game">
@@ -18,7 +19,7 @@
       <div class="shift-id"><span>INSPECTOR 047</span><span id="case-progress">RECEPTION</span></div>
       <div class="hud-tools">
         <div class="efficiency">
-          <span>Efficiency<br>Score</span><output id="efficiency" aria-label="Efficiency points">100</output>
+          <span>Efficiency Score</span><output id="efficiency" aria-label="Efficiency points">100</output>
           <div id="score-feedback" aria-hidden="true"></div>
         </div>
         <button type="button" class="help-button" data-action="help" aria-haspopup="dialog" hidden>Help</button>

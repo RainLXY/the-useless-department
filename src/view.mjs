@@ -224,9 +224,10 @@ export function createView(cases, art, characters) {
   function reception(scene, phase) {
     if (phase === 'welcome') return [
       paper(scene, 'The Useless Department', `${image('assets/ui/department-emblem.svg', 'title-emblem')}
-        <p class="lead">Your efficiency is our priority.</p>
-        <p>Report for your first inventory reduction shift.</p>`, 'title-dossier', 'Object Inspection Division'),
-      'Employee entrance', button('start', 'Start shift', true),
+        <p class="edition">v2.2 · Night Shift Edition</p>
+        <p class="check-in-copy">Your efficiency is our priority.<br>Report for your first inventory reduction shift.</p>
+        ${button('start', 'Start Shift', true)}`, 'title-dossier', 'Employee check-in'),
+      '', '',
     ];
     if (phase === 'briefing') return [
       paper(scene, 'Employee Orientation', `${image('assets/characters/employee_id.png', 'badge', 'Employee identification badge, Inspector 047')}
@@ -251,19 +252,26 @@ export function createView(cases, art, characters) {
     ];
   }
 
-  function inspection(scene, state, item) {
+  function inspection(state, item) {
     const { phase, current } = state;
     const memo = {
       '005': 'Supplemental owner records remain available at standard access cost.',
       '011': 'Disposition policy applies to all objects, regardless of their usefulness rating.',
       '016': 'Employee performance files are subject to the same inventory policy.',
     }[item.id];
-    const content = paper(scene, item.name, `
-      <div class="case-top">${figure(item)}<div class="usefulness-field">
-        <span class="case-tag">CASE ${escapeText(item.id)}</span>
-        <h2 class="eyebrow">Usefulness score</h2>
-        <div class="score">${item.usefulness} <small>/ 100</small></div>
-      </div></div>
+    const content = `<article class="paper inspection-file">
+      <header class="case-index">
+        <span class="case-tag">Case ${escapeText(item.id)}</span>
+        <span class="eyebrow">Object Inspection Division</span>
+      </header>
+      <div class="case-top">
+        ${figure(item)}
+        <div class="usefulness-field">
+          <h1 id="screen-title" tabindex="-1">${escapeText(item.name)}</h1>
+          <h2 class="eyebrow">Usefulness score</h2>
+          <div class="score">${item.usefulness} <small>/ 100</small></div>
+        </div>
+      </div>
       <section class="case-assessment">
         <h2 class="eyebrow">Official record</h2>
         <p>${escapeText(item.officialRecord)}</p>
@@ -272,7 +280,7 @@ export function createView(cases, art, characters) {
       ${item.recordType === 'owner-note-only' ? '<p class="file-memo">Access is limited to the owner’s note. The envelope remains sealed.</p>' : ''}
       ${firstCaseGuide(state)}
       ${phase === 'review' && hasRecordAccess(current) ? button('read', `Reopen ${recordLabel(item).toLowerCase()} · Free`) : ''}
-    `, 'inspection-file', 'Object Inspection Division');
+    </article>`;
     if (phase === 'initial') return [
       content, 'Choose a provisional disposition.',
       button('choose', decisionLabel('keep'), false, 'keep') + button('choose', decisionLabel('recycle'), false, 'recycle'),
@@ -411,13 +419,13 @@ export function createView(cases, art, characters) {
     else if (scene === 'reception') screen = reception(scene, state.phase);
     else if (state.phase === 'routing') screen = routing(scene, state, item);
     else if (state.phase === 'notice' || state.phase === 'audit') screen = milestone(scene, state);
-    else if (scene === 'inspection-office') screen = inspection(scene, state, item);
+    else if (scene === 'inspection-office') screen = inspection(state, item);
     else screen = evaluation(scene, state);
 
     const [content, status, actions] = screen;
     dossier.innerHTML = content;
     dossier.scrollTop = 0;
-    controls.innerHTML = `<p class="shift-status">${status}</p><div class="shift-actions">${actions}</div>`;
+    controls.innerHTML = actions ? `<p class="shift-status">${status}</p><div class="shift-actions">${actions}</div>` : '';
     if (state.phase === 'prologue') intro.start(dossier.firstElementChild);
     showDeparture(previousFile, stage, 'file-departure', [
       { opacity: 0.95, transform: 'translate(0, 0)' },
