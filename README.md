@@ -4,14 +4,14 @@
 
 **NYU IMA Low Res · Critical Experience · Project 02**
 
-The Useless Department is a single-player, English-language browser game about productivity, personal memory, and how institutions assign value. Work one shift across five hand-drawn rooms and decide what happens to 17 everyday objects.
+The Useless Department is a single-player browser game in English and Simplified Chinese about productivity, personal memory, and how institutions assign value. Work one shift across five hand-drawn rooms and decide what happens to 17 everyday objects.
 
 ### Editions
 
 | Edition | Entry point |
 | --- | --- |
 | **v2.1 · Original Edition** | [Play the published game](https://rainlxy.github.io/the-useless-department/) |
-| **v2.2 · Night Shift Edition** | [Open the local preview](http://127.0.0.1:8022/) after starting the server below. The playable entry is [index.html](index.html) on the `v2.2-night-shift` branch. |
+| **v2.2 · Night Shift Edition** | [Play the published game](https://rainlxy.github.io/the-useless-department/night-shift/) or [run locally](#play-locally) from the `v2.2-night-shift` branch. |
 
 ## Story
 
@@ -24,6 +24,8 @@ After years of resource shortages and economic pressure, the government creates 
 3. Choose **Read Memory** or **Skip Record**. Your **Efficiency Score** starts at 100. First-time voluntary access costs 5 points immediately. Reopening an unlocked record and the mandatory audit are free.
 4. Keep your choice or revise it once, then select **Confirm Decision**. A confirmed keep costs 10 points and transfers the item to the Secret Museum. A confirmed recycle earns 10 points and sends the item to the Recycling Center.
 5. Finish the shift to see your official evaluation and both inventories. **Restart Shift** starts a new shift and retains your current audio setting.
+
+Use **English / 简体中文** in the top bar to switch during a shift. The game remembers this language preference in your browser.
 
 Use a pointer or Tab and Enter. Escape closes a record, Help, or the Audio panel. **Help** is available in the HUD. Sound starts muted. Open **Audio → Game sound** to enable it and adjust the volume. The game follows the system’s reduced-motion preference.
 

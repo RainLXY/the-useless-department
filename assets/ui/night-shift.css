@@ -442,3 +442,36 @@
   #record-dialog .dialog-actions > * { flex: 1 1 auto; }
   #record-dialog .dialog-actions form button { width: 100%; }
 }
+
+.play-frame #language {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 6px;
+  border: 1px solid #687982;
+  border-radius: 0;
+  background: var(--panel);
+  color: var(--metal-text);
+  font: 600 12px/1.2 var(--archive-mono);
+  color-scheme: dark;
+}
+
+.play-frame #language:focus-visible {
+  outline: 3px solid #ffd28c;
+  outline-offset: 3px;
+}
+
+.shift-id [data-copy] { text-transform: uppercase; }
+
+:lang(zh-Hans) :is(.paper, #record-dialog) :is(h1, h2, .memory-copy) {
+  font-family: "Songti SC", "Noto Serif CJK SC", SimSun, serif !important;
+}
+
+:lang(zh-Hans) .play-frame :is(.eyebrow, .case-tag, .button, .room-plaque, .shift-status, .hud) {
+  letter-spacing: .03em;
+}
+
+@media (max-width: 700px) {
+  .play-frame .hud-tools { grid-template-columns: repeat(3, auto); }
+  .play-frame .hud-tools > :is(#language, .help-button) { justify-self: stretch; }
+  .play-frame .audio-panel { right: -30px; }
+}

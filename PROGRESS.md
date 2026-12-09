@@ -1,5 +1,24 @@
 # Development progress
 
+## v2.2 · Bilingual local preview · 2026-12-10
+
+- Added an English and Simplified Chinese selector that updates the current page without changing the shift. Language preference is stored locally. No new art, asset placeholders, or dependencies were added.
+- The existing 18 Node tests passed. Edge and WebKit each checked the bilingual title, language persistence, mid-shift switching, 320–1440 px HUD widths, and all 17 records through evaluation, outcomes, museum, and restart. The bilingual route recorded 25 efficiency with 8 keeps, 9 recycles, and 17 paid reads. The audit and reopened records remained free. Case 017 displayed the owner’s note only. The opt-in JSON export retained its original format.
+- Edge also completed the existing English route at 60 efficiency. The bilingual build is available locally for review.
+
+## Both editions on GitHub Pages · 2026-12-08
+
+- Created the remote `gh-pages` branch at `7fd1694b7d6b925c23bf1850d305026491c6a922`. Its root matches the v2.1 release and `night-shift/` contains the 75 saved v2.2 game files. The staged tree matched the remote tree.
+- Edge opened v2.1 and completed the 17-case Night Shift route at 60 efficiency using the planned nested URL on a local server.
+- The Pages build and deployment succeeded for `7fd1694`. Edge opened both HTTPS entries and completed the online Night Shift route at 60 efficiency, with 8 keeps, 9 recycles and 10 paid reads. The audit, sealed owner’s note, Secret Museum, local consent export and restart passed.
+- Verified 75 public files per edition byte for byte. The existing v2.1 URL and the two source branches carry forward. [Play Night Shift Edition](https://rainlxy.github.io/the-useless-department/night-shift/)
+
+## v2.2 · Public release · 2026-12-08
+
+- Published the saved Night Shift build `d29721a` to a separate public Site. The static package contains 75 files. A response check matched every shipped file over HTTPS after accounting for the host's challenge script on the HTML response. [Play Night Shift Edition](https://the-useless-department-night-shift.boldniche64.chatgpt.site/)
+- A fresh Edge session completed all 17 cases online with 8 keeps, 9 recycles, 10 voluntary reads, and 60 efficiency. The audit, owner-note-only letter, confirmed-KEEP museum, local consent export and restart passed. No game request or browser errors were recorded.
+- Confirmed the original GitHub Pages entry matches the released v2.1 HTML byte for byte. [Play Original Edition](https://rainlxy.github.io/the-useless-department/)
+
 ## v2.2 · Night Shift check-in and dossiers · 2026-12-08
 
 - Placed the employee check-in slip over the existing Reception backdrop. On narrow screens the slip follows the illustration. Case files now put the case number above the object photo, title, and usefulness rating.

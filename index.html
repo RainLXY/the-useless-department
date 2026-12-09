@@ -9,43 +9,47 @@
   <link rel="stylesheet" href="./assets/ui/ui-kit.css">
   <link rel="stylesheet" href="./assets/ui/game.css?v=lobby-music">
   <link rel="stylesheet" href="./assets/ui/motion.css">
-  <link rel="stylesheet" href="./assets/ui/night-shift.css?v=check-in">
-  <script type="module" src="./src/main.mjs?v=check-in"></script>
+  <link rel="stylesheet" href="./assets/ui/night-shift.css?v=bilingual">
+  <script type="module" src="./src/main.mjs?v=bilingual"></script>
 </head>
 <body class="runtime">
   <main class="game play-frame" id="game">
     <header class="hud">
-      <div class="wordmark"><img src="./assets/ui/department-emblem.svg" alt="">The Useless Department</div>
-      <div class="shift-id"><span>INSPECTOR 047</span><span id="case-progress">RECEPTION</span></div>
+      <div class="wordmark"><img src="./assets/ui/department-emblem.svg" alt=""><span data-copy>The Useless Department</span></div>
+      <div class="shift-id"><span data-copy>Inspector 047</span><span id="case-progress">RECEPTION</span></div>
       <div class="hud-tools">
         <div class="efficiency">
-          <span>Efficiency Score</span><output id="efficiency" aria-label="Efficiency points">100</output>
+          <span data-copy>Efficiency Score</span><output id="efficiency" aria-label="Efficiency points" data-copy-label>100</output>
           <div id="score-feedback" aria-hidden="true"></div>
         </div>
-        <button type="button" class="help-button" data-action="help" aria-haspopup="dialog" hidden>Help</button>
+        <button type="button" class="help-button" data-action="help" aria-haspopup="dialog" data-copy hidden>Help</button>
         <details class="audio-settings" id="audio-settings" data-enabled="false" hidden>
-          <summary><span class="sound-icon" aria-hidden="true"></span>Audio</summary>
+          <summary><span class="sound-icon" aria-hidden="true"></span><span data-copy>Audio</span></summary>
           <div class="audio-panel">
             <button type="button" id="sound-enabled" role="switch" aria-checked="false">
-              Game sound <span aria-hidden="true">Off</span>
+              <span data-copy>Game sound</span> <span id="sound-state" aria-hidden="true">Off</span>
             </button>
-            <label for="sound-volume">Volume <span id="sound-percent" aria-hidden="true">60%</span></label>
+            <label for="sound-volume"><span data-copy>Volume</span> <span id="sound-percent" aria-hidden="true">60%</span></label>
             <input id="sound-volume" type="range" min="0" max="100" step="5" value="60">
-            <p class="music-credit">Music: <a href="https://aux.incompetech.com/music/royalty-free/index.html?Search=Search&amp;isrc=USUAN1600054" target="_blank" rel="noopener noreferrer">Lobby Time</a> by Kevin MacLeod.
+            <p class="music-credit"><span data-copy>Music:</span> <a href="https://aux.incompetech.com/music/royalty-free/index.html?Search=Search&amp;isrc=USUAN1600054" target="_blank" rel="noopener noreferrer">Lobby Time</a> <span data-copy>by Kevin MacLeod.</span>
               <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
           </div>
         </details>
+        <select id="language" aria-label="Language" data-copy-label hidden>
+          <option lang="en" value="en">English</option>
+          <option lang="zh-Hans" value="zh-Hans">简体中文</option>
+        </select>
       </div>
     </header>
     <div class="play-stage">
       <div class="play-room" id="room" aria-hidden="true"></div>
       <section class="dossier" aria-labelledby="screen-title" id="dossier">
-        <div class="paper" role="status">Loading shift files…</div>
+        <div class="paper" role="status" data-copy>Loading shift files…</div>
       </section>
     </div>
     <footer class="shift-controls" id="controls"></footer>
     <dialog id="record-dialog" aria-labelledby="dialog-title"></dialog>
-    <noscript><p class="paper">Enable JavaScript to begin your shift.</p></noscript>
+    <noscript><p class="paper">Enable JavaScript to begin your shift. <span lang="zh-Hans">请启用 JavaScript 开始值班。</span></p></noscript>
   </main>
 </body>
 </html>

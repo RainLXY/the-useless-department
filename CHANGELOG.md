@@ -1,5 +1,18 @@
 # Changelog
 
+## v2.2 · Bilingual local preview · 2026-12-10
+
+- Added an English and Simplified Chinese selector to the top bar. The selected language carries over to later visits and can be changed without restarting the current shift.
+- Localized the opening, all 17 case files, records, audit, museum, evaluation and help. The original case data and score rules are shared by both languages.
+
+## v2.2 · Shared GitHub Pages deployment · 2026-12-08
+
+- Published both editions from `gh-pages`. Original Edition stays at the site root and Night Shift has its own entry at `/night-shift/`. [Play Night Shift Edition](https://rainlxy.github.io/the-useless-department/night-shift/)
+
+## v2.2 · Public release · 2026-12-08
+
+- Published Night Shift on a separate Sites URL from the saved `d29721a` build. [Play Night Shift Edition](https://the-useless-department-night-shift.boldniche64.chatgpt.site/)
+
 ## v2.2 · Night Shift check-in and dossiers · 2026-12-08
 
 - Reframed the title as an employee check-in slip over the Reception illustration.
