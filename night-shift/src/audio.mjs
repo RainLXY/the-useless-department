@@ -220,17 +220,22 @@ export function soundForAction(audio, action, state, scene, commendationThreshol
   }
 }
 
-export function connectAudioControls(controls, audio) {
+export function connectAudioControls(controls, audio, t) {
   const toggle = controls.querySelector('#sound-enabled');
-  const state = toggle.querySelector('span');
+  const state = toggle.querySelector('#sound-state');
   const volume = controls.querySelector('#sound-volume');
   const value = controls.querySelector('#sound-percent');
+
+  let stateLabel = 'Off';
+  const updateCopy = () => { state.textContent = t(stateLabel); };
+  updateCopy();
 
   toggle.addEventListener('click', () => {
     const requested = !audio.enabled;
     const enabled = audio.setEnabled(requested);
     toggle.setAttribute('aria-checked', String(enabled));
-    state.textContent = enabled ? 'On' : requested ? 'Unavailable' : 'Off';
+    stateLabel = enabled ? 'On' : requested ? 'Unavailable' : 'Off';
+    updateCopy();
     controls.dataset.enabled = String(enabled);
     if (enabled) audio.play('click', 0.32);
   });
@@ -244,4 +249,5 @@ export function connectAudioControls(controls, audio) {
     controls.querySelector('summary').focus();
   });
   controls.hidden = false;
+  return updateCopy;
 }

@@ -1,6 +1,27 @@
 import { createShift, sessionExport } from './shift.mjs?v=phase05';
-import { commendationThreshold, createView } from './view.mjs?v=check-in';
-import { connectAudioControls, createAudio, soundForAction } from './audio.mjs?v=full-shift-music';
+import { commendationThreshold, createView } from './view.mjs?v=bilingual';
+import { connectAudioControls, createAudio, soundForAction } from './audio.mjs?v=bilingual';
+
+import { readLanguage, saveLanguage, translate } from './language.mjs';
+
+const pageTitle = document.title;
+const staticCopy = [...document.querySelectorAll('[data-copy], [data-copy-label]')].map(element => ({
+  element,
+  label: element.hasAttribute('data-copy-label'),
+  message: element.hasAttribute('data-copy-label') ? element.getAttribute('aria-label') : element.textContent,
+}));
+let language = readLanguage();
+const t = message => translate(language, message);
+
+function updateLanguage() {
+  document.documentElement.lang = language;
+  document.title = t(pageTitle);
+  for (const { element, label, message } of staticCopy) {
+    if (label) element.setAttribute('aria-label', t(message));
+    else element.textContent = t(message);
+  }
+}
+updateLanguage();
 
 async function readData(file) {
   const response = await fetch(new URL(`../data/${file}.json`, import.meta.url), { cache: 'no-cache' });
@@ -39,13 +60,23 @@ async function start() {
     readData('objects'), readData('scenes'), readData('character_manifest'),
   ]);
   const shift = createShift(cases, () => performance.now());
-  const view = createView(cases, art, characters);
+  const view = createView(cases, art, characters, language);
   const audio = createAudio();
   const game = document.querySelector('#game');
   const room = document.querySelector('#room');
   const audioControls = document.querySelector('#audio-settings');
   connectParallax(room);
-  connectAudioControls(audioControls, audio);
+  const updateAudioCopy = connectAudioControls(audioControls, audio, t);
+  const languageControl = document.querySelector('#language');
+  languageControl.value = language;
+  languageControl.hidden = false;
+  languageControl.addEventListener('change', () => {
+    language = languageControl.value;
+    saveLanguage(language);
+    updateLanguage();
+    updateAudioCopy();
+    view.setLanguage(language, shift.state);
+  });
   let returnFocus;
 
   view.render(shift.state, false);
@@ -105,5 +136,5 @@ async function start() {
 start().catch(error => {
   console.error(error);
   const message = document.querySelector('#dossier .paper');
-  message.textContent = 'Shift files could not be loaded. Reload the game at its web address to try again.';
+  message.textContent = t('Shift files could not be loaded. Reload the game at its web address to try again.');
 });
